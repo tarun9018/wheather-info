@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Information - Real-time Weather Updates</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🌤️ Weather Information</h1>
+                <p>Get real-time weather updates and forecasts</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="cityInput" 
+                        placeholder="Search for a city..." 
+                        class="search-input"
+                    >
+                    <button id="searchBtn" class="search-btn">Search</button>
+                </div>
+                <div id="suggestions" class="suggestions"></div>
+            </div>
+
+            <!-- Current Weather Section -->
+            <section id="currentWeatherSection" class="weather-section" style="display: none;">
+                <div class="current-weather">
+                    <div class="location-info">
+                        <h2 id="cityName"></h2>
+                        <p id="countryName"></p>
+                    </div>
+                    
+                    <div class="weather-main">
+                        <img id="weatherIcon" src="" alt="Weather icon">
+                        <div class="temperature-info">
+                            <div class="temp-display">
+                                <span id="temperature" class="temperature">--°C</span>
+                                <span id="condition" class="condition">--</span>
+                            </div>
+                            <p id="feelsLike" class="feels-like">Feels like --°C</p>
+                        </div>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="label">💧 Humidity</span>
+                            <span id="humidity" class="value">--%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">💨 Wind Speed</span>
+                            <span id="windSpeed" class="value">-- km/h</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">🔍 Visibility</span>
+                            <span id="visibility" class="value">-- km</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">🎯 Pressure</span>
+                            <span id="pressure" class="value">-- mb</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">☀️ UV Index</span>
+                            <span id="uvIndex" class="value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">💨 Air Quality</span>
+                            <span id="airQuality" class="value">--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Forecast Section -->
+            <section id="forecastSection" class="forecast-section" style="display: none;">
+                <h3>3-Day Forecast</h3>
+                <div id="forecastContainer" class="forecast-container">
+                    <!-- Forecast items will be inserted here -->
+                </div>
+            </section>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading weather data...</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Weather data provided by <a href="https://www.weatherapi.com/" target="_blank">WeatherAPI.com</a></p>
+            <p>&copy; 2024 Weather Information. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
